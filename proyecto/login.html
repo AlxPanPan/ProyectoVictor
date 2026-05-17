@@ -1,0 +1,56 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/login.css">
+    <script src="assets/js/login.js" defer></script>
+    <title>registro</title>
+    
+
+</head>
+<body>
+
+    <div id="root">
+       
+        <div id="logoiest">
+             <img class="logossiest" src="assets/img/iestana.webp" alt="logoiest" >
+        </div>
+
+            <div class="centro">
+                <div id="formulario">
+
+                    <div class="encabezado">
+                    <img class="logosiest" src="assets/img/edumatchlogo.png" alt="logo edumatch">
+
+                    </div>
+
+                    <form onsubmit="return false;">
+
+                        <label for="nombre">Usuario</label>
+                        <input type="text" name="Nombre" id="nombre" placeholder="Tu nombre" >
+
+
+                        <label for="contra">Contraseña</label>
+                        <input type="password" name="contra" id="contra" placeholder="🔒" >      
+                        
+                        <div class="boton">
+                            <button id="enviar" onclick="ir('alumno.html')">Alumno</button>
+                            <button id="enviar" onclick="ir('tutor.html')">Asesor</button>
+                            <button id="enviar" onclick="ir('admin.html')">Admin</button>
+                            <button id="enviar" onclick="ir('coordi.html')">Coordi</button>
+
+                        </div>
+                    
+                    </form>
+                </div>
+            </div>
+        
+        <div class="logoiestfinal">
+            <img class="logoiest" src="assets/img/IEST.png" alt="">
+        </div>
+    </div>
+    
+</body>
+</html>
+

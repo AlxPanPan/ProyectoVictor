@@ -1,0 +1,1133 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   dashboard.css  —  Estilos del panel Admin / Coordi
+   Comparte sidebar.css para el menú lateral
+══════════════════════════════════════════════════════════════════════════════ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f2f2f7;
+    min-height: 100vh;
+}
+
+/* ── Header ──────────────────────────────────────────────────────────────────── */
+header {
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #444;
+    padding: 4px 8px;
+    border-radius: 6px;
+}
+
+.menu-btn:hover {
+    background: #f0f0f0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.logo-box {
+    width: 46px;
+    height: 46px;
+    background: #E85D04;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.a {
+    width: 50px;
+}
+
+.brand-text h1 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.brand-text p {
+    font-size: 13px;
+    color: #777;
+    margin: 2px 0 0;
+}
+
+/* ── Dashboard principal (3 columnas) ───────────────────────────────────────── */
+main {
+    display: flex;
+    gap: 20px;
+    max-width: 1300px;
+    margin: 0 auto;
+    padding: 28px 24px;
+    align-items: flex-start;
+}
+
+/* ── Columna izquierda ───────────────────────────────────────────────────────── */
+.col-left {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.stats-card {
+    background: #E85D04;
+    border-radius: 16px;
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stats-section {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.stats-label {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.stats-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.avatar-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .3);
+}
+
+.stats-sublabel {
+    color: rgba(255, 255, 255, .85);
+    font-size: 12px;
+}
+
+.stats-num {
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.btn-gestionar {
+    background: #fff;
+    color: #E85D04;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: opacity .2s;
+}
+
+.btn-gestionar:hover {
+    opacity: .85;
+}
+
+.mini-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+}
+
+.mini-label {
+    font-size: 13px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.mini-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.mini-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.stars {
+    color: #E85D04;
+    font-size: 20px;
+}
+
+/* ── Columna central ─────────────────────────────────────────────────────────── */
+.col-center {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.section-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+}
+
+.section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.link-btn {
+    background: none;
+    border: none;
+    color: #E85D04;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.asesoria-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.asesoria-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid #f5f5f5;
+}
+
+.asesoria-item:last-child {
+    border-bottom: none;
+}
+
+.asesoria-avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    flex-shrink: 0;
+}
+
+.asesoria-info {
+    flex: 1;
+}
+
+.asesoria-nombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.asesoria-codigo {
+    font-size: 12px;
+    color: #999;
+}
+
+.asesoria-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.asesoria-fecha {
+    font-size: 12px;
+    color: #999;
+}
+
+.badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+}
+
+.progreso {
+    background: #fff3cd;
+    color: #b8860b;
+}
+
+.cancelado {
+    background: #fde8e8;
+    color: #c0392b;
+}
+
+.completado {
+    background: #d4f5e2;
+    color: #27ae60;
+}
+
+.incidencias {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.incidencia-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.incidencia-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #E85D04;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.incidencia-fecha {
+    font-size: 12px;
+    color: #999;
+}
+
+.incidencia-texto {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.cargar-mas {
+    width: 100%;
+    background: none;
+    border: 1.5px solid #ddd;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    color: #666;
+}
+
+.cargar-mas:hover {
+    border-color: #E85D04;
+    color: #E85D04;
+}
+
+/* ── Columna derecha ─────────────────────────────────────────────────────────── */
+.col-right {
+    width: 260px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.right-card {
+    background: #fdebd0;
+    border-radius: 14px;
+    padding: 18px;
+}
+
+.alumnos-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.alumno-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alumno-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.alumno-info {
+    flex: 1;
+}
+
+.alumno-nombre {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.alumno-email {
+    font-size: 11px;
+    color: #888;
+}
+
+.edit-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    color: #888;
+}
+
+.catalogo-card {
+    background: #fdebd0;
+}
+
+.catalogo-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.catalogo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 12px 0;
+}
+
+.catalogo-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+}
+
+.catalogo-fecha {
+    color: #888;
+    font-size: 12px;
+}
+
+.catalogo-materia {
+    font-weight: 500;
+    color: #1a1a1a;
+}
+
+.btn-anadir {
+    width: 100%;
+    background: #E85D04;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-anadir:hover {
+    background: #cf5203;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTAS DE ADMIN (Alumnos / Tutores / Materias)
+══════════════════════════════════════════════════════════════════════════════ */
+#vista-admin-alumnos,
+#vista-admin-tutores,
+#vista-admin-materias,
+#vista-admin-perfil {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}
+
+/* ── Barra superior ─────────────────────────────────────────────────────────── */
+.ad-wrap {}
+
+.ad-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ad-titulo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.ad-subtotal {
+    font-size: 13px;
+    font-weight: 700;
+    color: #444;
+    margin-top: 2px;
+}
+
+.ad-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.btn-add-admin {
+    background: #E85D04;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 11px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.btn-add-admin:hover {
+    background: #cf5203;
+}
+
+.btn-orden-admin {
+    background: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 24px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: border-color .2s;
+}
+
+.btn-orden-admin:hover {
+    border-color: #E85D04;
+}
+
+.btn-filtrar-admin {
+    background: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 24px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color .2s;
+}
+
+.btn-filtrar-admin:hover {
+    border-color: #E85D04;
+}
+
+/* ── Buscador ───────────────────────────────────────────────────────────────── */
+.ad-buscador-wrap {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.ad-busq-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 16px;
+    color: #aaa;
+}
+
+.ad-buscador {
+    width: 100%;
+    padding: 12px 16px 12px 42px;
+    border: none;
+    border-radius: 10px;
+    background: #ffffff;
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: background .2s;
+}
+
+.ad-buscador:focus {
+    background: #e8e8e8;
+}
+
+/* ── Tabla ──────────────────────────────────────────────────────────────────── */
+.ad-tabla-wrap {
+    overflow-x: auto;
+}
+
+.ad-tabla {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.ad-tabla thead tr {
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.ad-tabla th {
+    padding: 14px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #999;
+    text-align: left;
+}
+
+.ad-row {
+    border-bottom: 1px solid #f5f5f5;
+    transition: background .15s;
+}
+
+.ad-row:hover {
+    background: #fafafa;
+}
+
+.ad-row td {
+    padding: 14px 16px;
+    vertical-align: middle;
+}
+
+.ad-av {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    flex-shrink: 0;
+}
+
+.ad-nombre {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.ad-sub {
+    font-size: 13px;
+    color: #777;
+}
+
+.ad-carrera {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.ad-acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.ad-btn-edit {
+    background: #d6eaff;
+    border: none;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    color: #1a6fc4;
+    transition: background .2s, transform .15s;
+    flex-shrink: 0;
+}
+
+.ad-btn-edit:hover {
+    background: #b3d4f7;
+    transform: scale(1.08);
+}
+
+.ad-btn-del {
+    background: #fde8e8;
+    border: none;
+    border-radius: 10px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    color: #c0392b;
+    transition: background .2s, transform .15s;
+    flex-shrink: 0;
+}
+
+.ad-btn-del:hover {
+    background: #f5b7b1;
+    transform: scale(1.08);
+}
+
+.btn-cargar-mas {
+    background: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 20px;
+    padding: 10px 28px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    color: #555;
+    transition: border-color .2s;
+}
+
+.btn-cargar-mas:hover {
+    border-color: #E85D04;
+    color: #E85D04;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   PERFIL ADMIN (reutiliza clases pa- de alumno.css)
+══════════════════════════════════════════════════════════════════════════════ */
+.pa-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pa-banner {
+    position: relative;
+    background: linear-gradient(135deg, #e8f4f8 0%, #fdebd0 100%);
+    border-radius: 16px;
+    padding: 40px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .07);
+}
+
+.pa-avatar-grande {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.pa-rol-label {
+    font-size: 15px;
+    color: #555;
+    font-weight: 600;
+}
+
+.btn-editar-perfil {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: #E85D04;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-editar-perfil:hover {
+    background: #cf5203;
+}
+
+.pa-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    background: #fff;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.pa-campo-form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pa-campo-label {
+    font-size: 12px;
+    color: #999;
+    font-weight: 600;
+}
+
+.pa-campo-input {
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #1a1a1a;
+    background: #f9f9f9;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.pa-campo-input.editable {
+    background: #fff;
+    border-color: #E85D04;
+}
+
+.pa-campo-input[readonly] {
+    cursor: default;
+}
+
+.btn-guardar-perfil {
+    background: #E85D04;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 12px 36px;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-guardar-perfil:hover {
+    background: #cf5203;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   MODALES ADMIN
+══════════════════════════════════════════════════════════════════════════════ */
+.ad-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, .45);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn .2s ease;
+}
+
+/* Modal formulario */
+.ad-modal {
+    background: #fff;
+    border-radius: 18px;
+    padding: 28px;
+    width: 90%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .2);
+    animation: slideUp .25s ease;
+}
+
+.ad-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.ad-modal-header h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+.ad-modal-cerrar {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+}
+
+.ad-modal-cerrar:hover {
+    color: #444;
+}
+
+.ad-form-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 6px;
+    margin-top: 14px;
+    display: block;
+}
+
+.ad-avatar-add {
+    width: 60px;
+    height: 60px;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: #aaa;
+    font-weight: 600;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.ad-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+}
+
+.ad-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ad-form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #444;
+}
+
+.ad-form-group input,
+.ad-modal input[style] {
+    border: 1.5px solid #e8e8e8;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #f9f9f9;
+    outline: none;
+    width: 100%;
+}
+
+.ad-form-group input:focus {
+    border-color: #E85D04;
+    background: #fff;
+}
+
+.ad-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.btn-cancel-modal {
+    background: #fff;
+    border: 1.5px solid #ddd;
+    border-radius: 24px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-family: inherit;
+    cursor: pointer;
+    color: #555;
+}
+
+.btn-cancel-modal:hover {
+    border-color: #E85D04;
+    color: #E85D04;
+}
+
+.btn-save-modal {
+    background: #E85D04;
+    color: #fff;
+    border: none;
+    border-radius: 24px;
+    padding: 10px 24px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.btn-save-modal:hover {
+    background: #cf5203;
+}
+
+/* Modal de éxito */
+.ad-ok-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 48px 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    animation: slideUp .3s ease;
+}
+
+.ad-ok-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #fdebd0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    color: #E85D04;
+}
+
+.admin-ok-msg {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+}
+
+/* Modal de confirmación */
+.ad-confirm-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 40px 32px;
+    max-width: 380px;
+    width: 90%;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: slideUp .25s ease;
+}
+
+.ad-confirm-icon {
+    font-size: 42px;
+}
+
+.ad-confirm-box h3 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.ad-confirm-box p {
+    font-size: 13px;
+    color: #888;
+}
+
+.ad-confirm-btns {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* ── Toast ───────────────────────────────────────────────────────────────────── */
+.toast-msg {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 200;
+    text-align: center;
+    max-width: 340px;
+}
+
+.toast-msg.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.toast-error {
+    background: #d32f2f;
+    color: #fff;
+}
+
+.toast-ok {
+    background: #27ae60;
+    color: #fff;
+}
+
+/* ── Animaciones ─────────────────────────────────────────────────────────────── */
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1
+    }
+}
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTAS COORDINADOR
+══════════════════════════════════════════════════════════════════════════════ */
+#vista-coordi-alumnos,
+#vista-coordi-tutores,
+#vista-coordi-materias,
+#vista-coordi-perfil,
+#vista-coordi-asesorias {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 28px 24px;
+}

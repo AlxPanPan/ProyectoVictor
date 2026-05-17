@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+  <title>EduMatch – Coordinador</title>
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <button class="menu-btn">☰</button>
+  <div class="brand">
+    <div class="logo-box">
+      <img class="a" src="assets/img/a.png" alt="Anahuac">
+    </div>
+    <div class="brand-text">
+      <h1>Centro de Asesorías Académicas</h1>
+      <p>Encuentra el tutor perfecto para tus necesidades académicas</p>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ VISTA PRINCIPAL ══════════════════════ -->
+<main>
+  <div class="col-left">
+    <div class="stats-card">
+      <div class="stats-section">
+        <p class="stats-label">Tutores</p>
+        <div class="stats-row"><div class="avatar-circle"></div><span class="stats-sublabel">Tutores activos</span></div>
+        <p class="stats-num">12 Registrados, 6 Activos</p>
+        <button class="btn-gestionar" onclick="Coordi.navTutores()">Gestionar Tutores</button>
+      </div>
+      <div class="stats-section">
+        <p class="stats-label">Alumnos</p>
+        <div class="stats-row"><div class="avatar-circle"></div><span class="stats-sublabel">Alumnos activos</span></div>
+        <p class="stats-num">78 Registrados, 24 Activos</p>
+        <button class="btn-gestionar" onclick="Coordi.navAlumnos()">Gestionar Alumnos</button>
+      </div>
+    </div>
+    <div class="mini-card">
+      <p class="mini-label">Asesorías este mes</p>
+      <div class="mini-row"><span class="mini-num">26</span><span style="font-size:24px">📅✅</span></div>
+    </div>
+    <div class="mini-card">
+      <p class="mini-label">Rating Promedio General</p>
+      <div class="mini-row"><span class="mini-num">4.5</span><span class="stars">★★★★☆</span></div>
+    </div>
+  </div>
+
+  <div class="col-center">
+    <div class="section-card">
+      <div class="section-header">
+        <span class="section-title">Asesorías Recientes y Estado</span>
+        <button class="link-btn" onclick="Coordi.navAsesorias()">Mostrar todo</button>
+      </div>
+      <div class="asesoria-list">
+        <div class="asesoria-item"><div class="asesoria-avatar"></div><div class="asesoria-info"><p class="asesoria-nombre">Ana Martínez</p><p class="asesoria-codigo">MAT  01</p></div><div class="asesoria-right"><span class="badge progreso">EN PROGRESO</span><p class="asesoria-fecha">Nov 14, 07:00 AM</p></div></div>
+        <div class="asesoria-item"><div class="asesoria-avatar"></div><div class="asesoria-info"><p class="asesoria-nombre">Ing. Cristian</p><p class="asesoria-codigo">QUI  02</p></div><div class="asesoria-right"><span class="badge cancelado">CANCELADO</span><p class="asesoria-fecha">Nov 15, 08:00 AM</p></div></div>
+        <div class="asesoria-item"><div class="asesoria-avatar"></div><div class="asesoria-info"><p class="asesoria-nombre">Mtro. Alexandro</p><p class="asesoria-codigo">MAT  03</p></div><div class="asesoria-right"><span class="badge completado">COMPLETADO</span><p class="asesoria-fecha">Nov 16, 09:00 AM</p></div></div>
+        <div class="asesoria-item"><div class="asesoria-avatar"></div><div class="asesoria-info"><p class="asesoria-nombre">Julia Edwards</p><p class="asesoria-codigo">ESP  04</p></div><div class="asesoria-right"><span class="badge completado">COMPLETADO</span><p class="asesoria-fecha">Nov 17, 10:00 AM</p></div></div>
+      </div>
+    </div>
+    <div class="section-card">
+      <div class="section-header">
+        <div><p class="section-title">Reportes de Incidencias</p><p style="font-size:12px;color:#999;margin-top:2px">Última Actualización: Nov 17, 10:59 AM</p></div>
+        <button class="link-btn">Mostrar todo</button>
+      </div>
+      <div class="incidencias">
+        <div class="incidencia-item"><div class="incidencia-dot"></div><div><p class="incidencia-fecha">17 Nov 2021</p><p class="incidencia-texto">Cambio de Horario Asesoría</p></div></div>
+        <div class="incidencia-item"><div class="incidencia-dot"></div><div><p class="incidencia-fecha">17 Nov 2021</p><p class="incidencia-texto">Reporte de Satisfacción del alumno</p></div></div>
+      </div>
+      <button class="cargar-mas">Cargar Más</button>
+    </div>
+  </div>
+
+  <div class="col-right">
+    <div class="right-card">
+      <div class="section-header">
+        <span class="section-title">Alumnos</span>
+        <button class="link-btn" onclick="Coordi.navAlumnos()">Mostrar todo</button>
+      </div>
+      <div class="alumnos-list">
+        <div class="alumno-item"><div class="alumno-avatar" style="background:#bdc3c7">DA</div><div class="alumno-info"><p class="alumno-nombre">Deanna Annis</p><p class="alumno-email">deannannis@gmail.com</p></div><button class="edit-btn">✏️</button></div>
+        <div class="alumno-item"><div class="alumno-avatar" style="background:#e67e22">AW</div><div class="alumno-info"><p class="alumno-nombre">Andrea Willis</p><p class="alumno-email">andreawillis@gmail.com</p></div><button class="edit-btn">✏️</button></div>
+        <div class="alumno-item"><div class="alumno-avatar" style="background:#2980b9">BR</div><div class="alumno-info"><p class="alumno-nombre">Brent Rodrigues</p><p class="alumno-email">brodrigues@gmail.com</p></div><button class="edit-btn">✏️</button></div>
+      </div>
+    </div>
+    <div class="right-card catalogo-card">
+      <div class="section-header">
+        <span class="catalogo-title">Catálogo Materias</span>
+        <button class="link-btn" onclick="Coordi.navMaterias()">Mostrar todo</button>
+      </div>
+      <div class="catalogo-list">
+        <div class="catalogo-item"><span class="catalogo-fecha">30 Nov 2021</span><span class="catalogo-materia">Álgebra</span></div>
+        <div class="catalogo-item"><span class="catalogo-fecha">24 Dec 2021</span><span class="catalogo-materia">Matemáticas</span></div>
+        <div class="catalogo-item"><span class="catalogo-fecha">24 Oct 2022</span><span class="catalogo-materia">Electrónica</span></div>
+        <div class="catalogo-item"><span class="catalogo-fecha">24 Nov 2022</span><span class="catalogo-materia">Inglés I</span></div>
+        <div class="catalogo-item"><span class="catalogo-fecha">24 Nov 2022</span><span class="catalogo-materia">Cálculo Integral</span></div>
+        <div class="catalogo-item"><span class="catalogo-fecha">24 Nov 2022</span><span class="catalogo-materia">Italiano IV</span></div>
+      </div>
+      <button class="btn-anadir" onclick="Coordi.navMaterias()">Añadir Materia →</button>
+    </div>
+  </div>
+</main>
+
+<!-- ══════════════════════ VISTA: ALUMNOS ══════════════════════ -->
+<div id="vista-coordi-alumnos" style="display:none;">
+  <div class="ad-wrap">
+    <div class="ad-top-bar">
+      <div><h2 class="ad-titulo">Alumnos</h2><p class="ad-subtotal" id="coordi-alumnos-total">Total: 0 Alumnos</p></div>
+      <div class="ad-controles">
+        <button class="btn-add-admin" onclick="coordiAbrirModalAlumno()">Agregar Nuevo Alumno +</button>
+        <button class="btn-orden-admin" id="btn-coordi-orden-alumnos" onclick="coordiOrdenarAlumnos()">Ordenar: Fecha ↓ ⌄</button>
+        <button class="btn-filtrar-admin">Filtrar 🔽</button>
+      </div>
+    </div>
+    <div class="ad-buscador-wrap">
+      <span class="ad-busq-icon">🔍</span>
+      <input class="ad-buscador" placeholder="Buscar por nombre o ID-IEST" oninput="coordiBuscarAlumno(this.value)"/>
+    </div>
+    <div class="ad-tabla-wrap">
+      <table class="ad-tabla">
+        <thead><tr><th></th><th>Nombre</th><th>Correo</th><th>ID-IEST</th><th>Programa Académico</th><th>Editar</th></tr></thead>
+        <tbody id="coordi-alumnos-lista"></tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:20px;"><button class="btn-cargar-mas">Cargar más</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VISTA: TUTORES ══════════════════════ -->
+<div id="vista-coordi-tutores" style="display:none;">
+  <div class="ad-wrap">
+    <div class="ad-top-bar">
+      <div><h2 class="ad-titulo">Tutores</h2><p class="ad-subtotal" id="coordi-tutores-total">Total: 0 Tutores</p></div>
+      <div class="ad-controles">
+        <button class="btn-add-admin" onclick="coordiAbrirModalTutor()">Agregar Nuevo Tutor +</button>
+        <button class="btn-orden-admin" id="btn-coordi-orden-tutores" onclick="coordiOrdenarTutores()">Ordenar: Fecha ↓ ⌄</button>
+        <button class="btn-filtrar-admin">Filtrar 🔽</button>
+      </div>
+    </div>
+    <div class="ad-buscador-wrap">
+      <span class="ad-busq-icon">🔍</span>
+      <input class="ad-buscador" placeholder="Buscar por nombre o ID-IEST" oninput="coordiBuscarTutor(this.value)"/>
+    </div>
+    <div class="ad-tabla-wrap">
+      <table class="ad-tabla">
+        <thead><tr><th></th><th>Nombre</th><th>Correo</th><th>ID-IEST</th><th>Área / División</th><th>Editar</th></tr></thead>
+        <tbody id="coordi-tutores-lista"></tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:20px;"><button class="btn-cargar-mas">Cargar más</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VISTA: MATERIAS ══════════════════════ -->
+<div id="vista-coordi-materias" style="display:none;">
+  <div class="ad-wrap">
+    <div class="ad-top-bar">
+      <div><h2 class="ad-titulo">Materias</h2><p class="ad-subtotal" id="coordi-materias-total">Total: 0 Materias</p></div>
+      <div class="ad-controles">
+        <button class="btn-add-admin" onclick="coordiAbrirModalMateria()">Agregar Nueva Materia +</button>
+        <button class="btn-orden-admin" id="btn-coordi-orden-materias" onclick="coordiOrdenarMaterias()">Ordenar: Fecha ↓ ⌄</button>
+        <button class="btn-filtrar-admin">Filtrar 🔽</button>
+      </div>
+    </div>
+    <div class="ad-buscador-wrap">
+      <span class="ad-busq-icon">🔍</span>
+      <input class="ad-buscador" placeholder="Buscar por nombre" oninput="coordiBuscarMateria(this.value)"/>
+    </div>
+    <div class="ad-tabla-wrap">
+      <table class="ad-tabla">
+        <thead><tr><th>Nombre</th><th>Código</th><th>Créditos</th><th>Bloque</th><th>Editar</th></tr></thead>
+        <tbody id="coordi-materias-lista"></tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:20px;"><button class="btn-cargar-mas">Cargar más</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VISTA: ESTADO DE ASESORÍAS ══════════════════════ -->
+<div id="vista-coordi-asesorias" style="display:none;">
+  <div class="ad-wrap">
+    <div class="ad-top-bar">
+      <div><h2 class="ad-titulo">Estado de Asesorías</h2><p class="ad-subtotal" id="coordi-asesorias-total">Total: 0 Tutores</p></div>
+      <div class="ad-controles">
+        <button class="btn-orden-admin" id="btn-coordi-orden-asesorias" onclick="coordiOrdenarAsesorias()">Ordenar: Fecha ⌄</button>
+        <button class="btn-filtrar-admin">Filtrar 🔽</button>
+      </div>
+    </div>
+    <div class="ad-buscador-wrap">
+      <span class="ad-busq-icon">🔍</span>
+      <input class="ad-buscador" placeholder="Buscar por nombre" oninput="coordiBuscarAsesoria(this.value)"/>
+    </div>
+    <div class="ad-tabla-wrap">
+      <table class="ad-tabla">
+        <thead><tr><th></th><th>Nombre</th><th>Correo</th><th>Fecha y Hora</th><th>Materia</th><th>Estado</th><th>Editar</th></tr></thead>
+        <tbody id="coordi-asesorias-lista"></tbody>
+      </table>
+    </div>
+    <div style="text-align:center;margin-top:20px;"><button class="btn-cargar-mas">Cargar Más</button></div>
+  </div>
+</div>
+
+<!-- ══════════════════════ VISTA: PERFIL COORDI ══════════════════════ -->
+<div id="vista-coordi-perfil" style="display:none;"></div>
+
+<!-- ══════════════════════ MODAL: AGREGAR ALUMNO ══════════════════════ -->
+<div id="modal-coordi-add-alumno" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-modal">
+    <div class="ad-modal-header"><h3>Agregar Nuevo Alumno</h3><button class="ad-modal-cerrar" onclick="coordiCerrarModalAlumno()">✕</button></div>
+    <form id="form-coordi-add-alumno" onsubmit="return false">
+      <p class="ad-form-label">Avatar</p><div class="ad-avatar-add">ADD</div>
+      <div class="ad-form-row">
+        <div class="ad-form-group"><label>Nombres *</label><input id="can-nombres" placeholder="Nombres"/></div>
+        <div class="ad-form-group"><label>Apellidos</label><input id="can-apellidos" placeholder="Apellidos"/></div>
+      </div>
+      <div class="ad-form-row">
+        <div class="ad-form-group"><label>Correo Electrónico *</label><input id="can-email" type="email" placeholder="correo@iest.edu.mx"/></div>
+        <div class="ad-form-group"><label>ID-IEST *</label><input id="can-id" placeholder="Ej. 20741"/></div>
+      </div>
+      <p class="ad-form-label">Programa Académico</p>
+      <input id="can-carrera" placeholder="Carrera" style="width:100%;margin-bottom:10px"/>
+      <div class="ad-form-row">
+        <div class="ad-form-group"><input id="can-semestre" placeholder="Semestre"/></div>
+        <div class="ad-form-group"><input id="can-plan" placeholder="Plan"/></div>
+        <div class="ad-form-group"><input id="can-estatus" placeholder="Estatus"/></div>
+      </div>
+      <div class="ad-modal-footer">
+        <button class="btn-cancel-modal" onclick="coordiCerrarModalAlumno()">Cancelar</button>
+        <button class="btn-save-modal" id="btn-coordi-guardar-alumno" onclick="coordiGuardarAlumno()">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ MODAL: AGREGAR TUTOR ══════════════════════ -->
+<div id="modal-coordi-add-tutor" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-modal">
+    <div class="ad-modal-header"><h3>Agregar Nuevo Tutor</h3><button class="ad-modal-cerrar" onclick="coordiCerrarModalTutor()">✕</button></div>
+    <form id="form-coordi-add-tutor" onsubmit="return false">
+      <p class="ad-form-label">Avatar</p><div class="ad-avatar-add">ADD</div>
+      <div class="ad-form-row">
+        <div class="ad-form-group"><label>Nombres *</label><input id="ctn-nombres" placeholder="Nombres"/></div>
+        <div class="ad-form-group"><label>Apellidos</label><input id="ctn-apellidos" placeholder="Apellidos"/></div>
+      </div>
+      <div class="ad-form-row">
+        <div class="ad-form-group"><label>Correo Electrónico *</label><input id="ctn-email" type="email" placeholder="correo@iest.edu.mx"/></div>
+        <div class="ad-form-group"><label>ID-IEST *</label><input id="ctn-id" placeholder="Ej. T-001"/></div>
+      </div>
+      <div class="ad-form-group" style="margin-top:10px"><label>Área / División</label><input id="ctn-area" placeholder="Ej. División Ingeniería"/></div>
+      <div class="ad-modal-footer">
+        <button class="btn-cancel-modal" onclick="coordiCerrarModalTutor()">Cancelar</button>
+        <button class="btn-save-modal" id="btn-coordi-guardar-tutor" onclick="coordiGuardarTutor()">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ MODAL: AGREGAR MATERIA ══════════════════════ -->
+<div id="modal-coordi-add-materia" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-modal">
+    <div class="ad-modal-header"><h3>Agregar Nueva Materia</h3><button class="ad-modal-cerrar" onclick="coordiCerrarModalMateria()">✕</button></div>
+    <form id="form-coordi-add-materia" onsubmit="return false">
+      <div class="ad-form-group"><label>Nombre de la Materia *</label><input id="cmn-nombre" placeholder="Ej. Álgebra Lineal"/></div>
+      <div class="ad-form-row" style="margin-top:10px">
+        <div class="ad-form-group"><label>Código</label><input id="cmn-codigo" placeholder="Ej. MAT-2001"/></div>
+        <div class="ad-form-group"><label>Créditos</label><input id="cmn-creditos" type="number" placeholder="Ej. 7"/></div>
+      </div>
+      <div class="ad-form-group" style="margin-top:10px"><label>Bloque</label><input id="cmn-bloque" placeholder="Ej. BÁSICO / PROFESIONAL"/></div>
+      <div class="ad-modal-footer">
+        <button class="btn-cancel-modal" onclick="coordiCerrarModalMateria()">Cancelar</button>
+        <button class="btn-save-modal" id="btn-coordi-guardar-materia" onclick="coordiGuardarMateria()">Guardar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ══════════════════════ MODALES DE ÉXITO ══════════════════════ -->
+<div id="modal-coordi-ok-alumno" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-ok-box"><button class="ad-modal-cerrar" onclick="cerrarCoordiOk('modal-coordi-ok-alumno')">✕</button><div class="ad-ok-icon">✔</div><h2 class="admin-ok-msg">Alumno agregado exitosamente</h2></div>
+</div>
+<div id="modal-coordi-ok-tutor" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-ok-box"><button class="ad-modal-cerrar" onclick="cerrarCoordiOk('modal-coordi-ok-tutor')">✕</button><div class="ad-ok-icon">✔</div><h2 class="admin-ok-msg">Tutor agregado exitosamente</h2></div>
+</div>
+<div id="modal-coordi-ok-materia" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-ok-box"><button class="ad-modal-cerrar" onclick="cerrarCoordiOk('modal-coordi-ok-materia')">✕</button><div class="ad-ok-icon">✔</div><h2 class="admin-ok-msg">Materia agregada exitosamente</h2></div>
+</div>
+<div id="modal-coordi-ok-perfil" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-ok-box"><button class="ad-modal-cerrar" onclick="cerrarCoordiOk('modal-coordi-ok-perfil')">✕</button><div class="ad-ok-icon">✔</div><h2 class="admin-ok-msg">Perfil actualizado exitosamente</h2></div>
+</div>
+
+<!-- ══════════════════════ MODAL: CONFIRMAR ELIMINAR ══════════════════════ -->
+<div id="modal-coordi-confirm" style="display:none;" class="ad-modal-overlay">
+  <div class="ad-confirm-box">
+    <div class="ad-confirm-icon">⚠️</div>
+    <h3 id="coordi-confirm-msg">¿Eliminar este registro?</h3>
+    <p>Esta acción no se puede deshacer.</p>
+    <div class="ad-confirm-btns">
+      <button class="btn-cancel-modal" onclick="_coordiConfirmarNo()">Cancelar</button>
+      <button class="btn-save-modal"   onclick="_coordiConfirmarSi()">Eliminar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TOAST ══════════════════════ -->
+<div id="coordi-toast" class="toast-msg"></div>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<script src="assets/js/sidebar-cordi.js"></script>
+<script src="assets/js/sidebar.js"></script>
+<script src="assets/js/dashboard.js"></script>
+
+</body>
+</html>

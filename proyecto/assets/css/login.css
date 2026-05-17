@@ -1,0 +1,143 @@
+*{
+    padding: 0%;
+    margin: 0%;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+img{
+    width: 50px;
+}
+
+#logo{ /*animaciones*/
+    animation:moverLogo 1s linear infinite;
+}
+
+#logoiest {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;          /* ← ocupa todo el ancho */
+    align-self: flex-start; /* ← se pega arriba del contenedor */
+    padding-top: 30px;
+}
+
+.logoiestfinal{
+
+    padding: 10px;
+}
+
+#root{
+    background-image: url(../img/fondoiest.jpg);
+    background-size: cover;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 1;
+}
+
+.centro {
+    flex: 1;                  /* ocupa el espacio restante */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.encabezado{
+    display: flex;
+    justify-content: center;
+    gap: rem;
+    margin-bottom: 10px;
+}
+
+#formulario{
+    background-color: rgba(255, 255, 255,0.7); /*Transparencia agregando una a*/
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 7px;
+    backdrop-filter: blur(7px); /*desenfoque*/
+    padding: 15px;
+    gap: 10px;
+}
+
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px;
+    width: 350px;
+}
+
+input{
+    padding: 6px;
+    border: none;
+    border-radius: 11px;
+    height: 35px;
+    transition: 0.5s; /*duracion*/
+}
+
+input:focus{
+    outline: 2.5px solid rgb(210, 110, 28); /*linea del marco*/
+    background-color: rgb(236, 223, 209);
+    
+}
+
+.boton{
+    display: flex;
+    gap: 7px;
+    justify-content: end;
+    margin-top: 15px;
+}
+
+#reset,#enviar{
+    transition: 0.3s;
+}
+
+#enviar:hover{
+    background-color: rgb(169, 97, 42);
+}
+
+#reset:hover{
+    background-color: red;
+}
+
+/*input[type="reset"]{
+    background-color: aqua;
+}*/
+
+#enviar{
+    background-color: rgb(224, 106, 15);
+    color: white;
+    border: none;
+    padding: 5px;
+    border-radius: 7px;
+    flex: 1;
+    font-weight: bold;
+}
+
+#reset{
+    background-color: rgb(158, 44, 24);
+    color: white;
+    border: none;
+    padding: 5px;
+    border-radius: 7px;
+    flex: 1;
+}
+
+.logosiest{
+    width: 250px;
+}
+
+.logossiest{
+    width: 500px;
+}
+
+.logoiest{
+    width: 170px;
+    filter: brightness(0) invert(1)
+}

@@ -1,0 +1,940 @@
+/* ══════════════════════════════════════════════════════════════════════════════
+   SIDEBAR — Reutilizable para todos los roles (alumno, tutor, coordi, admin)
+══════════════════════════════════════════════════════════════════════════════ */
+
+/* ── Overlay oscuro detrás del sidebar ───────────────────────────────────────── */
+#sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.40);
+    z-index: 50;
+    animation: sbFadeIn .22s ease;
+}
+#sidebar-overlay.visible { display: block; }
+
+/* ── Panel lateral ───────────────────────────────────────────────────────────── */
+#sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 240px;
+    height: 100vh;
+    background: #E85D04;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    transform: translateX(-100%);
+    transition: transform .28s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: 4px 0 24px rgba(0,0,0,.18);
+}
+#sidebar.abierto { transform: translateX(0); }
+
+/* ── Cabecera del sidebar ────────────────────────────────────────────────────── */
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 20px 16px;
+    border-bottom: 1px solid rgba(255,255,255,.18);
+}
+.sidebar-header .sb-logo {
+    width: 40px;
+    height: 40px;
+    background: rgba(255,255,255,.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 900;
+    color: #fff;
+    flex-shrink: 0;
+}
+.sidebar-header .sb-logo img { width: 26px; }
+.sidebar-header .sb-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.3;
+}
+.sidebar-header .sb-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,.72);
+    margin-top: 2px;
+}
+
+/* ── Opciones del menú ───────────────────────────────────────────────────────── */
+.sidebar-nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 14px 0;
+    overflow-y: auto;
+}
+
+.sb-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 13px 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    color: rgba(255,255,255,.88);
+    border: none;
+    background: none;
+    font-family: inherit;
+    text-align: left;
+    width: 100%;
+    transition: background .18s, color .18s;
+    border-radius: 0;
+    text-decoration: none;
+}
+.sb-item:hover {
+    background: rgba(255,255,255,.14);
+    color: #fff;
+}
+.sb-item.activo {
+    background: rgba(255,255,255,.22);
+    color: #fff;
+}
+.sb-item .sb-icon {
+    font-size: 18px;
+    width: 24px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+/* ── Separador ───────────────────────────────────────────────────────────────── */
+.sb-divider {
+    height: 1px;
+    background: rgba(255,255,255,.15);
+    margin: 8px 16px;
+}
+
+/* ── Botón Salir (al fondo) ──────────────────────────────────────────────────── */
+.sidebar-footer {
+    padding: 12px 0 20px;
+    border-top: 1px solid rgba(255,255,255,.15);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTAS INYECTADAS POR EL SIDEBAR
+══════════════════════════════════════════════════════════════════════════════ */
+.vista-sidebar {
+    display: none;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 36px 24px;
+    animation: sbSlideIn .25s ease;
+}
+.vista-sidebar.activa { display: block; }
+
+@keyframes sbFadeIn  { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sbSlideIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Título de sección ───────────────────────────────────────────────────────── */
+.vs-titulo {
+    font-size: 26px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 28px;
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTA: CITAS
+══════════════════════════════════════════════════════════════════════════════ */
+.citas-buscador-wrap {
+    position: relative;
+    margin-bottom: 20px;
+}
+.citas-buscador-wrap span {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 15px;
+    color: #aaa;
+}
+.citas-buscador {
+    width: 100%;
+    padding: 11px 16px 11px 42px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    background: #ffffff;
+    outline: none;
+    color: #333;
+    transition: border-color .2s;
+}
+.citas-buscador:focus { border-color: #E85D04; background: #fff; }
+
+/* Tabla de citas */
+.citas-tabla {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    overflow: hidden;
+}
+
+.cita-fila {
+    display: grid;
+    grid-template-columns: 1.4fr 1.4fr 1.2fr 1.4fr 0.9fr 0.5fr;
+    align-items: center;
+    padding: 16px 22px;
+    border-bottom: 1px solid #f0f0f0;
+    gap: 10px;
+    transition: background .15s;
+}
+.cita-fila:last-child { border-bottom: none; }
+.cita-fila:hover { background: #fafafa; }
+
+.cita-nombre { font-size: 14px; font-weight: 700; color: #1a1a1a; }
+.cita-materia { font-size: 13px; color: #555; }
+.cita-fecha   { font-size: 13px; color: #555; }
+.cita-correo  { font-size: 12px; color: #777; }
+
+.cita-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    white-space: nowrap;
+}
+
+.cita-acciones {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.btn-cita-accion {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: background .2s;
+}
+.btn-reagendar { background: #e3f2fd; color: #1565c0; }
+.btn-reagendar:hover { background: #bbdefb; }
+.btn-eliminar  { background: #fce4ec; color: #c62828; }
+.btn-eliminar:hover  { background: #f8bbd0; }
+
+/* ── Modal confirmar cancelar cita ──────────────────────────────────────────── */
+#modal-cancelar-cita {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.42);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    animation: sbFadeIn .2s ease;
+}
+#modal-cancelar-cita.visible { display: flex; }
+
+.modal-cancelar-box {
+    background: #fff;
+    border-radius: 18px;
+    padding: 36px 32px 28px;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    animation: sbSlideIn .25s ease;
+    text-align: center;
+}
+.modal-cancelar-icono {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff3e0;
+    color: #E85D04;
+    font-size: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+.modal-cancelar-box h3 {
+    font-size: 19px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 10px;
+}
+.modal-cancelar-box p {
+    font-size: 13px;
+    color: #666;
+    line-height: 1.5;
+    margin-bottom: 22px;
+}
+.modal-cancelar-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+.btn-mc-cancelar {
+    padding: 10px 28px;
+    border-radius: 30px;
+    border: 2px solid #ccc;
+    background: #fff;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s;
+}
+.btn-mc-cancelar:hover { border-color: #999; }
+.btn-mc-confirmar {
+    padding: 10px 28px;
+    border-radius: 30px;
+    border: none;
+    background: #E85D04;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-mc-confirmar:hover { background: #cf5203; }
+
+/* ── Modal reagendar (reutiliza estilos del calendario de alumno) ────────────── */
+#modal-reagendar {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    animation: sbFadeIn .2s ease;
+}
+#modal-reagendar.visible { display: flex; }
+
+.modal-reagendar-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 32px 36px 28px;
+    max-width: 680px;
+    width: 95%;
+    box-shadow: 0 20px 60px rgba(0,0,0,.2);
+    animation: sbSlideIn .25s ease;
+    position: relative;
+}
+.modal-reagendar-box h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: #1a1a1a;
+    margin-bottom: 22px;
+}
+.modal-reagendar-cerrar {
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+}
+.modal-reagendar-cerrar:hover { color: #444; }
+
+/* ── Toast éxito reagendar ───────────────────────────────────────────────────── */
+#toast-reagendar {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2e7d32;
+    color: #fff;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 300;
+    text-align: center;
+    max-width: 340px;
+}
+#toast-reagendar.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTA: PERFIL DEL ALUMNO
+══════════════════════════════════════════════════════════════════════════════ */
+.perfil-banner {
+    width: 100%;
+    height: 140px;
+    border-radius: 16px 16px 0 0;
+    background: linear-gradient(135deg, #b3cde0 0%, #fde8d8 100%);
+    position: relative;
+    margin-bottom: 0;
+}
+.perfil-alumno-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,.08);
+    overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+}
+.perfil-alumno-inner {
+    padding: 0 36px 36px;
+    position: relative;
+}
+.perfil-alumno-avatar-wrap {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-top: -55px;
+    margin-bottom: 10px;
+}
+.perfil-alumno-avatar {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+    background: #e0e0e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 36px;
+    font-weight: 700;
+    color: #fff;
+    background-color: #E85D04;
+}
+.perfil-alumno-avatar img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.perfil-alumno-rol {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 6px;
+}
+.perfil-editar-btn {
+    position: absolute;
+    top: 16px;
+    right: 0;
+    padding: 10px 24px;
+    border-radius: 30px;
+    border: none;
+    background: #E85D04;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+.perfil-editar-btn:hover { background: #cf5203; }
+
+.perfil-campos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 32px;
+    margin-top: 28px;
+}
+.perfil-campo label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: #999;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: .4px;
+}
+.perfil-campo input,
+.perfil-campo select {
+    width: 100%;
+    padding: 11px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #333;
+    background: #fafafa;
+    outline: none;
+    transition: border-color .2s, background .2s;
+}
+.perfil-campo input:focus,
+.perfil-campo select:focus {
+    border-color: #E85D04;
+    background: #fff;
+}
+.perfil-campo input:disabled,
+.perfil-campo select:disabled {
+    background: #f5f5f5;
+    color: #aaa;
+    cursor: not-allowed;
+}
+
+.perfil-guardar-wrap {
+    margin-top: 28px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+.btn-guardar-perfil {
+    display: none;
+    padding: 11px 32px;
+    border-radius: 30px;
+    border: none;
+    background: #E85D04;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-guardar-perfil.visible { display: inline-flex; }
+.btn-guardar-perfil:hover { background: #cf5203; }
+
+.btn-cancelar-edicion {
+    display: none;
+    padding: 11px 24px;
+    border-radius: 30px;
+    border: 2px solid #E85D04;
+    background: transparent;
+    color: #E85D04;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s;
+}
+.btn-cancelar-edicion.visible { display: inline-flex; }
+.btn-cancelar-edicion:hover { background: #fff0e8; }
+
+/* Toast éxito guardar perfil */
+#toast-perfil-ok {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2e7d32;
+    color: #fff;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 300;
+    text-align: center;
+    max-width: 340px;
+}
+#toast-perfil-ok.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTA: EVALUACIÓN DE TUTORES
+══════════════════════════════════════════════════════════════════════════════ */
+.eval-layout {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 24px;
+    align-items: flex-start;
+}
+
+/* Panel izquierdo: lista de tutores */
+.eval-panel-lista {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    overflow: hidden;
+}
+.eval-panel-lista-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.eval-panel-lista-header span {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+.eval-ver-todo {
+    font-size: 12px;
+    color: #E85D04;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+}
+
+.eval-tutor-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 20px;
+    cursor: pointer;
+    border-bottom: 1px solid #f7f7f7;
+    transition: background .15s;
+}
+.eval-tutor-item:last-child { border-bottom: none; }
+.eval-tutor-item:hover { background: #fafafa; }
+.eval-tutor-item.activo { background: #fff8f3; }
+
+.eval-tutor-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+}
+.eval-tutor-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+.eval-tutor-info { flex: 1; }
+.eval-tutor-nombre { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+.eval-tutor-cod    { font-size: 11px; color: #999; margin-top: 1px; }
+
+.eval-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 10px;
+    white-space: nowrap;
+}
+.eval-badge.en-progreso { background: #fff3e0; color: #e65100; }
+.eval-badge.completado  { background: #e8f5e9; color: #2e7d32; }
+
+/* Progreso de evaluaciones */
+.eval-progreso-wrap {
+    padding: 18px 20px;
+    border-top: 1px solid #f0f0f0;
+}
+.eval-progreso-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #444;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.eval-progreso-bar-bg {
+    width: 100%;
+    height: 8px;
+    background: #f0f0f0;
+    border-radius: 10px;
+    overflow: hidden;
+}
+.eval-progreso-bar {
+    height: 100%;
+    background: #E85D04;
+    border-radius: 10px;
+    transition: width .4s ease;
+}
+
+/* Panel derecho: formulario de evaluación */
+.eval-panel-form {
+    background: #fff;
+    border-radius: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+    padding: 28px 32px;
+}
+.eval-form-tutor-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+.eval-form-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #e0e0e0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+}
+.eval-form-avatar img { width: 100%; height: 100%; object-fit: cover; }
+.eval-form-nombre { font-size: 17px; font-weight: 800; color: #1a1a1a; }
+.eval-form-materia { font-size: 12px; font-weight: 700; color: #999; letter-spacing: .8px; text-transform: uppercase; margin-top: 3px; }
+
+/* Criterios de calificación */
+.eval-criterios { display: flex; flex-direction: column; gap: 20px; }
+
+.eval-criterio label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+
+.estrellas {
+    display: flex;
+    gap: 6px;
+}
+.estrella {
+    font-size: 26px;
+    cursor: pointer;
+    color: #f0c040;
+    transition: transform .15s;
+    background: none;
+    border: none;
+    padding: 0;
+    line-height: 1;
+}
+.estrella:hover { transform: scale(1.2); }
+.estrella.llena  { color: #f0c040; }
+.estrella.vacia  { color: #e0e0e0; }
+
+/* Comentario */
+.eval-comentario-wrap {
+    margin-top: 22px;
+}
+.eval-comentario-wrap label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 8px;
+}
+.eval-comentario {
+    width: 100%;
+    height: 100px;
+    padding: 12px 16px;
+    border: 1.5px solid #e0e0e0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: #333;
+    resize: vertical;
+    outline: none;
+    transition: border-color .2s;
+}
+.eval-comentario:focus { border-color: #E85D04; }
+
+/* Botones de acción evaluación */
+.eval-btns {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 24px;
+}
+.btn-eval-omitir {
+    padding: 10px 26px;
+    border-radius: 30px;
+    border: 2px solid #ccc;
+    background: #fff;
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all .2s;
+}
+.btn-eval-omitir:hover { border-color: #999; }
+.btn-eval-enviar {
+    padding: 10px 26px;
+    border-radius: 30px;
+    border: none;
+    background: #E85D04;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-eval-enviar:hover { background: #cf5203; }
+
+/* Modal evaluación enviada */
+#modal-eval-ok {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.42);
+    z-index: 200;
+    align-items: center;
+    justify-content: center;
+    animation: sbFadeIn .2s ease;
+}
+#modal-eval-ok.visible { display: flex; }
+
+.modal-eval-box {
+    background: #fff;
+    border-radius: 20px;
+    padding: 44px 36px 36px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.18);
+    animation: sbSlideIn .25s ease;
+    position: relative;
+}
+.modal-eval-icono {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #fff3e0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 18px;
+    color: #E85D04;
+}
+.modal-eval-box h3 {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a1a1a;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+.modal-eval-cerrar-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #999;
+    cursor: pointer;
+}
+.btn-eval-regresar {
+    padding: 12px 32px;
+    border-radius: 30px;
+    border: none;
+    background: #E85D04;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background .2s;
+}
+.btn-eval-regresar:hover { background: #cf5203; }
+
+/* ══════════════════════════════════════════════════════════════════════════════
+   VISTA: MIS EVALUACIONES (TUTOR)
+══════════════════════════════════════════════════════════════════════════════ */
+.miseval-layout {
+    display: grid;
+    grid-template-columns: 200px 1fr 1.2fr;
+    gap: 28px;
+    align-items: flex-start;
+}
+.miseval-col-izq { display: flex; flex-direction: column; gap: 16px; }
+.miseval-metrica-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+.miseval-metrica-label { font-size: 13px; color: #999; margin-bottom: 10px; }
+.miseval-metrica-val { font-size: 48px; font-weight: 800; color: #1a1a1a; line-height: 1; }
+.miseval-rating-wrap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.miseval-rating-num { font-size: 40px; font-weight: 800; color: #1a1a1a; line-height: 1; }
+.miseval-estrellas { display: flex; gap: 3px; }
+.miseval-star { font-size: 22px; }
+.miseval-star.llena  { color: #f0c040; }
+.miseval-star.media  { color: #f0c040; opacity: .55; }
+.miseval-star.vacia  { color: #e0e0e0; }
+
+.miseval-col-centro {
+    background: #fff;
+    border-radius: 14px;
+    padding: 26px 24px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.07);
+}
+.miseval-desglose-titulo { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 22px; }
+.miseval-criterios { display: flex; flex-direction: column; gap: 18px; }
+.miseval-criterio-label { font-size: 14px; color: #333; margin-bottom: 8px; }
+.miseval-bar-row { display: flex; align-items: center; gap: 12px; }
+.miseval-bar-pct { font-size: 13px; font-weight: 700; color: #555; min-width: 36px; }
+.miseval-bar-bg { flex: 1; height: 10px; background: #f0f0f0; border-radius: 10px; overflow: hidden; }
+.miseval-bar-fill { height: 100%; background: #E85D04; border-radius: 10px; transition: width .5s ease; }
+
+.miseval-col-der { display: flex; flex-direction: column; gap: 0; }
+.miseval-comentarios-titulo { font-size: 15px; font-weight: 700; color: #1a1a1a; margin-bottom: 14px; }
+.miseval-comentario-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.06);
+    margin-bottom: 12px;
+}
+.miseval-com-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+.miseval-com-alumno { font-size: 13px; font-weight: 700; color: #1a1a1a; }
+.miseval-com-fecha  { font-size: 12px; color: #aaa; }
+.miseval-com-badge  { font-size: 11px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 20px; margin-left: auto; }
+.miseval-com-texto  { font-size: 13px; color: #555; line-height: 1.55; }
+
+/* Modales tutor */
+#modal-cancelar-cita-t {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.42); z-index: 200;
+    align-items: center; justify-content: center;
+}
+#modal-cancelar-cita-t.visible { display: flex; }
+#modal-reagendar-t {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.45); z-index: 200;
+    align-items: center; justify-content: center;
+}
+#modal-reagendar-t.visible { display: flex; }
+
+/* Toasts tutor */
+#toast-reagendar-t, #toast-perfil-t {
+    position: fixed; bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #2e7d32; color: #fff;
+    padding: 13px 24px; border-radius: 10px;
+    font-size: 14px; font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,.2);
+    opacity: 0; pointer-events: none;
+    transition: opacity .3s, transform .3s;
+    z-index: 300; text-align: center; max-width: 340px;
+}
+#toast-reagendar-t.visible, #toast-perfil-t.visible {
+    opacity: 1; transform: translateX(-50%) translateY(0);
+}

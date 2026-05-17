@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EduMatch – Alumno</title>
+  <link rel="stylesheet" href="assets/css/alumno.css">
+  <link rel="stylesheet" href="assets/css/sidebar.css">
+</head>
+<body>
+
+<!-- ══════════════════════ HEADER ══════════════════════ -->
+<header>
+  <button class="menu-btn" aria-label="Abrir menú">☰</button>
+  <div class="brand">
+    <div class="logo-box">
+      <img class="a" src="assets/img/a.png" alt="Anahuac">
+    </div>
+    <div class="brand-text">
+      <h1>Centro de Asesorías Académicas</h1>
+      <p>Encuentra el tutor perfecto para tus necesidades académicas</p>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════ VISTA LISTA (principal) ══════════════════════ -->
+<main>
+  <div class="buscador-wrap">
+    <span>🔍</span>
+    <input class="buscador" type="text" id="busqueda"
+           placeholder="Buscar por tutor, materia o código..."
+           oninput="filtrar()"/>
+  </div>
+  <div class="chips" id="chips"></div>
+  <p class="contador" id="contador"></p>
+  <div class="grid" id="grid"></div>
+</main>
+
+<!-- ══════════════════════ VISTA PERFIL Y HORARIOS (tutor) ══════════════════════ -->
+<div id="vista-perfil">
+  <!-- Panel lateral: info del tutor -->
+  <div class="panel-tutor">
+    <div class="perfil-avatar-lg" id="perfil-avatar"></div>
+    <h2 id="perfil-nombre"></h2>
+    <p class="titulo-tutor" id="perfil-titulo"></p>
+    <p class="rating-tutor" id="perfil-rating"></p>
+    <div class="materias-tutor" id="perfil-materias"></div>
+    <p class="desc-tutor" id="perfil-desc"></p>
+    <p id="perfil-hint">Por favor, seleccione su fecha preferida.</p>
+  </div>
+  <!-- Panel central: calendario + horas + botones -->
+  <div class="panel-central">
+    <div class="cal-y-horas">
+      <!-- Calendario -->
+      <div class="calendario-wrap">
+        <div class="cal-nav">
+          <button class="cal-nav-btn" onclick="mesAnterior()">&#8592;</button>
+          <span id="cal-mes-label"></span>
+          <button class="cal-nav-btn activo" onclick="mesSiguiente()">&#8594;</button>
+        </div>
+        <div id="cal-grid"></div>
+      </div>
+      <!-- Horas disponibles -->
+      <div class="horas-wrap" id="horas-lista">
+        <p class="horas-hint">Selecciona un día para ver los horarios disponibles.</p>
+      </div>
+    </div><!-- /.cal-y-horas -->
+    <!-- Botones de acción -->
+    <div class="btns-accion">
+      <button class="btn-cancelar" onclick="volverLista()">Cancelar</button>
+      <button class="btn-agendar" onclick="agendarAsesoria()">Agendar asesoría</button>
+    </div>
+  </div><!-- /.panel-central -->
+</div><!-- /#vista-perfil -->
+
+<!-- ══════════════════════ MODAL DE ÉXITO (agendar) ══════════════════════ -->
+<div id="modal-exito">
+  <div class="modal-box">
+    <button class="modal-cerrar" onclick="cerrarModalExito()">✕</button>
+    <div class="modal-icono">✔</div>
+    <h2>La cita ha sido agendada</h2>
+    <p>Puedes consultarla en el apartado de citas</p>
+    <div class="modal-btns">
+      <button class="modal-btn-primary"   onclick="irACitas()">Ir a Citas</button>
+      <button class="modal-btn-secondary" onclick="regresarInicio()">Regresar al inicio</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ TOAST DE ERROR ══════════════════════ -->
+<div id="toast-error"></div>
+
+<!-- ══════════════════════ SCRIPTS ══════════════════════ -->
+<!--
+  SB_CONFIG define qué opciones aparecen en el menú lateral.
+  Para otros roles (tutor, coordi, admin) solo cambia este objeto
+  antes de cargar sidebar.js.
+-->
+<script>
+  window.SB_CONFIG = {
+    rol: 'alumno',
+    logoSrc: 'assets/img/a.png',
+    items: [
+      { id: 'inicio', icon: '🏠', label: 'Inicio' },
+      { id: 'citas',  icon: '📅', label: 'Citas'  },
+      { id: 'perfil', icon: '👤', label: 'Perfil' },
+      { id: 'eval',   icon: '⭐', label: 'Evaluacion de tutores' },
+      { id: 'salir',  icon: '🚪', label: 'Salir', divider: true },
+    ]
+  };
+</script>
+<script src="assets/js/sidebar.js"></script>
+<script src="assets/js/alumno.js"></script>
+
+<script>
+  /* Parche: cuando el alumno agendó y hace clic en "Ir a Citas",
+     navegamos al sidebar en lugar de mostrar alert */
+  function irACitas() {
+    cerrarModalExito();
+    volverLista();
+    SB.navegar('citas');
+  }
+</script>
+
+</body>
+</html>
